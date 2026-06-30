@@ -1,0 +1,122 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@500;600;700;800;900&family=Space+Grotesk:wght@500;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Outfit", "Space Grotesk", sans-serif;
+  --font-sans: "Inter", sans-serif;
+  
+  --color-brand-bg: #0B0F0C;
+  --color-brand-card: #131A15;
+  --color-brand-primary: #57FF3B;
+  --color-brand-secondary: #1E2B22;
+  --color-brand-muted: #A8B3A8;
+  --color-brand-text: #FFFFFF;
+}
+
+body {
+  background-color: #0B0F0C;
+  color: #FFFFFF;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Luxury Soft Glassmorphism */
+.glass-card {
+  background: rgba(19, 26, 21, 0.7);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(87, 255, 59, 0.1);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+.glass-card-premium {
+  background: linear-gradient(135deg, rgba(19, 26, 21, 0.8) 0%, rgba(30, 43, 34, 0.5) 100%);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(87, 255, 59, 0.15);
+  box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.5);
+}
+
+/* Neon Glow Indicators */
+.neon-glow {
+  box-shadow: 0 0 15px rgba(87, 255, 59, 0.4);
+}
+
+.neon-glow-strong {
+  box-shadow: 0 0 25px rgba(87, 255, 59, 0.65);
+}
+
+.neon-border-glow:hover {
+  border-color: #57FF3B;
+  box-shadow: 0 0 15px rgba(87, 255, 59, 0.2);
+  transition: all 0.3s ease;
+}
+
+/* Pulse animation on heart rate */
+@keyframes heartPulse {
+  0%, 100% {
+    transform: scale(1);
+    filter: drop-shadow(0 0 5px rgba(87, 255, 59, 0.6));
+  }
+  50% {
+    transform: scale(1.12);
+    filter: drop-shadow(0 0 15px rgba(87, 255, 59, 0.95));
+  }
+}
+
+.heart-pulse {
+  animation: heartPulse 0.85s infinite cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* Scanner Animation */
+@keyframes scanLine {
+  0% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(220px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+.scan-line {
+  animation: scanLine 2s infinite linear;
+}
+
+/* Hide scrollbar */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Custom premium scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0B0F0C;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1E2B22;
+  border-radius: 99px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #57FF3B;
+}
+
+/* Custom dynamic gradient overlays */
+.green-gradient-radial {
+  background: radial-gradient(circle at 50% 50%, rgba(87, 255, 59, 0.15) 0%, transparent 70%);
+}
+
+.green-gradient-radial-subtle {
+  background: radial-gradient(circle at 50% 0%, rgba(87, 255, 59, 0.08) 0%, transparent 60%);
+}

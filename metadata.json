@@ -1,0 +1,6 @@
+{
+  "name": "Premium Fitness & Health Tracker",
+  "description": "An ultra-premium, high-performance fitness and health tracking mobile companion. Features real-time biometric metrics, animated workout plans, AI-powered health coaching, custom water reminders, and responsive progress analytics styled in an elite matte black and neon green luxury athletic aesthetic.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

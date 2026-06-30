@@ -1,0 +1,123 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Premium fitness user biometric profile, levels, and progress tracking.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "Full name of the athlete." },
+        "weight": { "type": "number", "description": "Weight in kg." },
+        "height": { "type": "number", "description": "Height in cm." },
+        "bmi": { "type": "number", "description": "Body Mass Index." },
+        "dailyGoalSteps": { "type": "number", "description": "Daily targeted steps." },
+        "dailyGoalWater": { "type": "number", "description": "Daily targeted water intake in ml." },
+        "dailyGoalCalories": { "type": "number", "description": "Daily targeted active calories burned." },
+        "dailyGoalWorkoutMinutes": { "type": "number", "description": "Daily workout goal in minutes." },
+        "dailyGoalSleepHours": { "type": "number", "description": "Daily targeted sleep hours." },
+        "streak": { "type": "number", "description": "Active streak in days." },
+        "xp": { "type": "number", "description": "Experience points gained." },
+        "level": { "type": "number", "description": "Athlete level." },
+        "badges": { "type": "array", "description": "Unlocked system achievement badges." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Profile registration timestamp." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Profile last modification timestamp." }
+      },
+      "required": ["name", "weight", "height", "bmi", "dailyGoalSteps", "dailyGoalWater", "dailyGoalCalories", "dailyGoalWorkoutMinutes", "dailyGoalSleepHours", "streak", "xp", "level", "badges"]
+    },
+    "WorkoutLog": {
+      "title": "WorkoutLog",
+      "description": "Log of a specific completed exercise routine.",
+      "type": "object",
+      "properties": {
+        "exerciseId": { "type": "string" },
+        "exerciseName": { "type": "string" },
+        "date": { "type": "string" },
+        "duration": { "type": "number" },
+        "calories": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["exerciseId", "exerciseName", "date", "duration", "calories"]
+    },
+    "HeartRateLog": {
+      "title": "HeartRateLog",
+      "description": "BPM reading log.",
+      "type": "object",
+      "properties": {
+        "bpm": { "type": "number" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["bpm", "timestamp"]
+    },
+    "BloodPressureLog": {
+      "title": "BloodPressureLog",
+      "description": "Systolic and diastolic blood pressure reading log.",
+      "type": "object",
+      "properties": {
+        "systolic": { "type": "number" },
+        "diastolic": { "type": "number" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["systolic", "diastolic", "timestamp"]
+    },
+    "WaterLog": {
+      "title": "WaterLog",
+      "description": "Water intake volume logged in ml.",
+      "type": "object",
+      "properties": {
+        "amount": { "type": "number" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["amount", "timestamp"]
+    },
+    "SleepLog": {
+      "title": "SleepLog",
+      "description": "Sleep hours and quality logged.",
+      "type": "object",
+      "properties": {
+        "hours": { "type": "number" },
+        "quality": { "type": "string", "enum": ["Good", "Fair", "Poor"] },
+        "date": { "type": "string" }
+      },
+      "required": ["hours", "quality", "date"]
+    },
+    "StepsLog": {
+      "title": "StepsLog",
+      "description": "Steps taken count recorded for a day.",
+      "type": "object",
+      "properties": {
+        "count": { "type": "number" },
+        "date": { "type": "string" }
+      },
+      "required": ["count", "date"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User profiles containing level, biometric goals, stats and achievements."
+    },
+    "/users/{userId}/workoutLogs/{logId}": {
+      "schema": { "$ref": "#/entities/WorkoutLog" },
+      "description": "User workout history logs."
+    },
+    "/users/{userId}/heartRateLogs/{logId}": {
+      "schema": { "$ref": "#/entities/HeartRateLog" },
+      "description": "User biometric heart rate logs."
+    },
+    "/users/{userId}/bloodPressureLogs/{logId}": {
+      "schema": { "$ref": "#/entities/BloodPressureLog" },
+      "description": "User systolic/diastolic blood pressure logs."
+    },
+    "/users/{userId}/waterLogs/{logId}": {
+      "schema": { "$ref": "#/entities/WaterLog" },
+      "description": "User water intake logs."
+    },
+    "/users/{userId}/sleepLogs/{logId}": {
+      "schema": { "$ref": "#/entities/SleepLog" },
+      "description": "User sleep duration and quality logs."
+    },
+    "/users/{userId}/stepsLogs/{logId}": {
+      "schema": { "$ref": "#/entities/StepsLog" },
+      "description": "User steps counters per day."
+    }
+  }
+}

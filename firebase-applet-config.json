@@ -1,0 +1,10 @@
+{
+  "projectId": "aura-athlete",
+  "appId": "1:882513077880:web:c7d8d31bd21493b353ef8d",
+  "apiKey": "AIzaSyA8XA6BfGyIKaoaV51Ch0QMM0Uqbo8-cJs",
+  "authDomain": "aura-athlete.firebaseapp.com",
+  "firestoreDatabaseId": "(default)",
+  "storageBucket": "aura-athlete.firebasestorage.app",
+  "messagingSenderId": "882513077880",
+  "measurementId": "G-E5DBGSEVDM"
+}
